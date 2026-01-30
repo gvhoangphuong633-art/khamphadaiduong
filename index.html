@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Tìm Hiểu Về Biển - Học Sinh Tiểu Học</title>
+    <!-- Sử dụng Google Fonts: Nunito cho giao diện thân thiện, dễ đọc -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <!-- Sử dụng Tailwind CSS qua CDN để thiết kế nhanh và đẹp -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFF9C4',   /* Vàng nhạt (Nền) */
+                        secondary: '#0D47A1', /* Xanh đậm (Tiêu đề) */
+                        accent: '#D81B60',    /* Hồng đậm (Nút bấm) */
+                        ai: '#6A1B9A',        /* Tím (Màu AI) */
+                        success: '#2E7D32',   /* Xanh lá (Đúng) */
+                        error: '#C62828'      /* Đỏ (Sai) */
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS tùy chỉnh thêm */
+        body {
+            background-color: #FFF9C4;
+        }
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        /* Hiệu ứng radio button to hơn */
+        input[type="radio"], input[type="checkbox"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+            accent-color: #D81B60;
+        }
+        /* Style cho input điền từ */
+        .fill-input {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 5px 10px;
+            color: #0D47A1;
+            font-weight: bold;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .fill-input:focus {
+            border-color: #D81B60;
+        }
+        /* Kết quả đúng/sai */
+        .correct-border { border-color: #2E7D32 !important; background-color: #E8F5E9 !important; }
+        .wrong-border { border-color: #C62828 !important; background-color: #FFEBEE !important; }
+        
+        .result-text {
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        /* AI Section Styles */
+        .ai-card {
+            background: linear-gradient(135deg, #F3E5F5 0%, #FFFFFF 100%);
+            border: 2px solid #6A1B9A;
+        }
+        .loading-dots:after {
+            content: ' .';
+            animation: dots 1s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);}
+            40% { color: #6A1B9A; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);}
+            60% { text-shadow: .25em 0 0 #6A1B9A, .5em 0 0 rgba(0,0,0,0);}
+            80%, 100% { text-shadow: .25em 0 0 #6A1B9A, .5em 0 0 #6A1B9A;}
+        }
+    </style>
+</head>
+<body class="text-gray-800 p-4 md:p-8 min-h-screen">
+
+    <!-- HEADER -->
+    <header class="max-w-3xl mx-auto text-center mb-8">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-secondary mb-2">🌊 KHÁM PHÁ ĐẠI DƯƠNG 🌊</h1>
+        <p class="text-lg text-pink-600 font-bold">Em hãy hoàn thành bài tập dưới đây để nhận điểm nhé!</p>
+    </header>
+
+    <!-- FORM BÀI TẬP -->
+    <div class="max-w-3xl mx-auto space-y-6" id="quiz-container">
+
+        <!-- CÂU 1: TRẮC NGHIỆM -->
+        <div class="question-card p-6" id="card-q1">
+            <h3 class="text-xl font-bold text-secondary mb-3">Câu 1 (Trắc nghiệm): <span class="text-base font-normal text-gray-600">Sóng biển chủ yếu được tạo ra do đâu?</span></h3>
+            <div class="space-y-2">
+                <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-yellow-50 rounded-lg">
+                    <input type="radio" name="q1" value="A">
+                    <span>A. Do động đất dưới đáy biển</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-yellow-50 rounded-lg">
+                    <input type="radio" name="q1" value="B">
+                    <span>B. Do gió thổi</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-yellow-50 rounded-lg">
+                    <input type="radio" name="q1" value="C">
+                    <span>C. Do con người tạo ra</span>
+                </label>
+            </div>
+            <div class="result-text" id="res-q1"></div>
+        </div>
+
+        <!-- CÂU 2: ĐÚNG / SAI -->
+        <div class="question-card p-6" id="card-q2">
+            <h3 class="text-xl font-bold text-secondary mb-3">Câu 2 (Đúng/Sai): <span class="text-base font-normal text-gray-600">Dòng biển có thể là dòng biển nóng hoặc dòng biển lạnh. Theo em, câu này đúng hay sai?</span></h3>
+            <div class="flex space-x-6 mt-2">
+                <label class="flex items-center space-x-2 cursor-pointer bg-white border-2 border-gray-200 px-4 py-2 rounded-lg hover:border-pink-400">
+                    <input type="radio" name="q2" value="true">
+                    <span class="font-bold text-green-700">Đúng</span>
+                </label>
+                <label class="flex items-center space-x-2 cursor-pointer bg-white border-2 border-gray-200 px-4 py-2 rounded-lg hover:border-pink-400">
+                    <input type="radio" name="q2" value="false">
+                    <span class="font-bold text-red-700">Sai</span>
+                </label>
+            </div>
+            <div class="result-text" id="res-q2"></div>
+        </div>
+
+        <!-- CÂU 3: NỐI CỘT -->
+        <div class="question-card p-6" id="card-q3">
+            <h3 class="text-xl font-bold text-secondary mb-3">Câu 3 (Nối cột): <span class="text-base font-normal text-gray-600">Em hãy chọn ý ở Cột B sao cho phù hợp với Cột A.</span></h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div class="bg-blue-50 p-3 rounded-lg font-bold text-blue-800 flex items-center justify-center border border-blue-200">
+                    1. Sóng biển
+                </div>
+                <div class="flex items-center">
+                    <span class="mr-2">➡️</span>
+                    <select id="q3_1" class="w-full p-2 border-2 border-pink-300 rounded-lg focus:outline-none focus:border-pink-600 bg-white">
+                        <option value="">-- Chọn đáp án --</option>
+                        <option value="A">Được sinh ra do sức hút của Mặt Trăng và Mặt Trời</option>
+                        <option value="B">Là hình thức dao động của nước biển theo chiều thẳng đứng</option>
+                    </select>
+                </div>
+
+                <div class="bg-blue-50 p-3 rounded-lg font-bold text-blue-800 flex items-center justify-center border border-blue-200">
+                    2. Thủy triều
+                </div>
+                <div class="flex items-center">
+                    <span class="mr-2">➡️</span>
+                    <select id="q3_2" class="w-full p-2 border-2 border-pink-300 rounded-lg focus:outline-none focus:border-pink-600 bg-white">
+                        <option value="">-- Chọn đáp án --</option>
+                        <option value="A">Được sinh ra do sức hút của Mặt Trăng và Mặt Trời</option>
+                        <option value="B">Là hình thức dao động của nước biển theo chiều thẳng đứng</option>
+                    </select>
+                </div>
+            </div>
+            <div class="result-text" id="res-q3"></div>
+        </div>
+
+        <!-- CÂU 4: ĐIỀN TỪ -->
+        <div class="question-card p-6" id="card-q4">
+            <h3 class="text-xl font-bold text-secondary mb-3">Câu 4 (Điền từ): <span class="text-base font-normal text-gray-600">Em hãy điền từ còn thiếu vào chỗ trống.</span></h3>
+            <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200 leading-8 text-lg">
+                "Thủy triều là hiện tượng nước biển 
+                <input type="text" id="q4_1" class="fill-input w-32" placeholder="..."> 
+                và 
+                <input type="text" id="q4_2" class="fill-input w-32" placeholder="..."> 
+                theo chu kỳ trong ngày."
+            </div>
+            <p class="text-sm text-gray-500 mt-2 italic">(Gợi ý: dâng lên, hạ xuống, bay hơi, đóng băng...)</p>
+            <div class="result-text" id="res-q4"></div>
+        </div>
+
+        <!-- CÂU 5: TÌNH HUỐNG -->
+        <div class="question-card p-6" id="card-q5">
+            <h3 class="text-xl font-bold text-secondary mb-3">Câu 5 (Tình huống): <span class="text-base font-normal text-gray-600">Khi đang chơi ở bãi biển, nếu em thấy nước biển rút ra xa rất nhanh và bất thường, em nên làm gì?</span></h3>
+            <div class="space-y-2">
+                <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-yellow-50 rounded-lg">
+                    <input type="radio" name="q5" value="A">
+                    <span>A. Chạy ngay xuống chỗ nước rút để bắt cá</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-yellow-50 rounded-lg">
+                    <input type="radio" name="q5" value="B">
+                    <span>B. Đứng im quan sát xem chuyện gì xảy ra</span>
+                </label>
+                <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-yellow-50 rounded-lg">
+                    <input type="radio" name="q5" value="C">
+                    <span>C. Chạy thật nhanh lên vùng đất cao và báo cho mọi người (Nguy cơ sóng thần)</span>
+                </label>
+            </div>
+            <div class="result-text" id="res-q5"></div>
+        </div>
+
+    </div>
+
+    <!-- KHU VỰC KẾT QUẢ & NÚT BẤM -->
+    <div class="max-w-3xl mx-auto mt-8 mb-12 text-center">
+        <!-- Nút Bấm -->
+        <div class="flex flex-col md:flex-row justify-center space-y-3 md:space-y-0 md:space-x-4 mb-6">
+            <button onclick="chamDiem()" class="bg-accent hover:bg-pink-700 text-white font-extrabold py-3 px-8 rounded-full shadow-lg transform active:scale-95 transition text-xl flex items-center justify-center">
+                <span>📝 CHẤM ĐIỂM</span>
+            </button>
+            <button onclick="lamLai()" class="bg-white border-2 border-accent text-accent hover:bg-pink-50 font-bold py-3 px-8 rounded-full shadow-md transform active:scale-95 transition text-xl">
+                🔄 LÀM LẠI
+            </button>
+        </div>
+
+        <!-- Bảng Điểm -->
+        <div id="result-board" class="hidden bg-white p-6 rounded-2xl shadow-xl border-4 border-secondary max-w-md mx-auto animate-bounce-in">
+            <h2 class="text-2xl font-bold text-gray-700">Kết Quả Của Em</h2>
+            <div class="text-5xl font-extrabold text-accent my-4" id="total-score">0 / 10</div>
+            <div class="text-lg text-gray-600 mb-2">Số câu đúng: <span id="correct-count" class="font-bold text-secondary">0</span></div>
+            <div id="feedback-msg" class="text-xl font-bold text-purple-700"></div>
+        </div>
+    </div>
+
+    <!-- AI SECTION -->
+    <div class="max-w-3xl mx-auto mt-12 mb-16">
+        <div class="ai-card p-6 md:p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+            <!-- Icon trang trí -->
+            <div class="absolute -top-4 -right-4 text-8xl opacity-10">🐢</div>
+            
+            <h2 class="text-2xl md:text-3xl font-extrabold text-ai mb-2 flex items-center justify-center">
+                <span class="mr-2">✨</span> Góc Khám Phá Cùng Thầy Rùa AI <span class="ml-2">✨</span>
+            </h2>
+            <p class="text-center text-gray-600 mb-6">Em có thể hỏi Thầy Rùa về biển hoặc xin thêm bài tập nhé!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Cột 1: Kể chuyện / Hỏi đáp -->
+                <div class="bg-white p-4 rounded-xl border-2 border-purple-100 shadow-sm">
+                    <h3 class="font-bold text-ai mb-2">🐢 Thầy Rùa Kể Chuyện</h3>
+                    <p class="text-sm text-gray-500 mb-2">Nhập một từ (Ví dụ: Cá heo, San hô...)</p>
+                    <div class="flex space-x-2">
+                        <input type="text" id="ai-story-input" class="flex-1 border-2 border-purple-200 rounded-lg px-3 py-2 focus:border-ai focus:outline-none" placeholder="Em muốn nghe về...">
+                        <button onclick="askTurtleStory()" class="bg-ai text-white rounded-lg px-4 py-2 font-bold hover:bg-purple-800 transition">Kể</button>
+                    </div>
+                    <div id="ai-story-result" class="mt-3 text-sm text-gray-700 bg-purple-50 p-3 rounded-lg hidden min-h-[80px]">
+                        <!-- Kết quả sẽ hiện ở đây -->
+                    </div>
+                </div>
+
+                <!-- Cột 2: Tạo câu hỏi mới -->
+                <div class="bg-white p-4 rounded-xl border-2 border-purple-100 shadow-sm flex flex-col">
+                    <h3 class="font-bold text-ai mb-2">🎯 Thử Thách Mới</h3>
+                    <p class="text-sm text-gray-500 mb-3">Tạo ngẫu nhiên một câu hỏi trắc nghiệm mới.</p>
+                    <button onclick="generateNewQuestion()" class="w-full bg-gradient-to-r from-ai to-pink-600 text-white rounded-lg py-2 font-bold shadow-md hover:opacity-90 transition mt-auto flex justify-center items-center">
+                        <span class="mr-2">🎲</span> Tạo Câu Hỏi Mới
+                    </button>
+                </div>
+            </div>
+
+            <!-- Khu vực hiển thị câu hỏi mới -->
+            <div id="ai-quiz-area" class="mt-6 bg-white rounded-xl border-2 border-ai p-4 hidden shadow-md animate-bounce-in">
+                <h4 class="text-lg font-bold text-ai mb-2">Câu hỏi dành cho em:</h4>
+                <p id="ai-question-text" class="text-gray-800 font-medium mb-3 text-lg"></p>
+                <div id="ai-options-container" class="space-y-2 mb-3">
+                    <!-- Options generated here -->
+                </div>
+                <div id="ai-quiz-feedback" class="font-bold hidden"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="text-center text-gray-500 text-sm pb-8">
+        © 2024 - Bài tập Địa lý lớp 4
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ -->
+    <script>
+        // --- CẤU HÌNH API GEMINI ---
+        const apiKey = ""; // API Key sẽ được tự động điền bởi môi trường chạy
+
+        // CẤU HÌNH ĐÁP ÁN ĐÚNG BÀI TẬP CỐ ĐỊNH
+        const ANSWERS = {
+            q1: "B",
+            q2: "true",
+            q3: { part1: "B", part2: "A" },
+            q4: { part1: ["dâng lên", "dang len", "lên"], part2: ["hạ xuống", "ha xuong", "xuống", "rút", "rut"] },
+            q5: "C"
+        };
+
+        // --- HÀM GỌI GEMINI API ---
+        async function callGeminiAPI(prompt, isJson = false) {
+            if (!apiKey) {
+                alert("Vui lòng nhập API Key để sử dụng tính năng AI!");
+                return null;
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+
+            if (isJson) {
+                payload.generationConfig = { responseMimeType: "application/json" };
+            }
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text;
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return null;
+            }
+        }
+
+        // --- TÍNH NĂNG 1: THẦY RÙA KỂ CHUYỆN ---
+        async function askTurtleStory() {
+            const input = document.getElementById('ai-story-input').value.trim();
+            const resultBox = document.getElementById('ai-story-result');
+            
+            if (!input) return;
+
+            // UI Loading
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = '<span class="loading-dots text-ai font-bold">Thầy Rùa đang suy nghĩ</span>';
+
+            const prompt = `Bạn là một chú Rùa già thông thái ở biển cả, đang nói chuyện với một học sinh tiểu học (lớp 4). 
+            Hãy giải thích ngắn gọn (tối đa 3 câu) và vui vẻ về chủ đề: "${input}". 
+            Dùng giọng văn thân thiện, xưng hô "Thầy Rùa" và "em". Có thể dùng emoji biển cả.`;
+
+            const text = await callGeminiAPI(prompt);
+
+            if (text) {
+                resultBox.innerHTML = text;
+            } else {
+                resultBox.innerHTML = "Thầy Rùa đang ngủ trưa rồi, em thử lại sau nhé! 🐢💤";
+            }
+        }
+
+        // --- TÍNH NĂNG 2: TẠO CÂU HỎI MỚI (JSON) ---
+        let currentAiQuizAnswer = "";
+
+        async function generateNewQuestion() {
+            const quizArea = document.getElementById('ai-quiz-area');
+            const questionText = document.getElementById('ai-question-text');
+            const optionsContainer = document.getElementById('ai-options-container');
+            const feedback = document.getElementById('ai-quiz-feedback');
+            const btn = document.querySelector('button[onclick="generateNewQuestion()"]');
+
+            // Reset UI
+            quizArea.classList.remove('hidden');
+            feedback.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+            questionText.innerHTML = '<span class="loading-dots text-ai">Đang lặn xuống biển tìm câu hỏi</span>';
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const prompt = `Tạo một câu hỏi trắc nghiệm địa lý về biển/đại dương cho học sinh lớp 4.
+            Định dạng JSON với các trường:
+            - question: Nội dung câu hỏi
+            - options: Mảng chứa 3 đáp án [A, B, C] (Chỉ nội dung, không cần tiền tố A. B. C.)
+            - correctAnswerIndex: Index của đáp án đúng (0, 1 hoặc 2)
+            Ví dụ: {"question": "Biển nào lớn nhất?", "options": ["Thái Bình Dương", "Đại Tây Dương", "Ấn Độ Dương"], "correctAnswerIndex": 0}`;
+
+            const jsonString = await callGeminiAPI(prompt, true);
+            btn.disabled = false;
+            btn.classList.remove('opacity-50');
+
+            if (jsonString) {
+                try {
+                    const data = JSON.parse(jsonString);
+                    currentAiQuizAnswer = data.correctAnswerIndex;
+
+                    questionText.innerText = data.question;
+                    
+                    data.options.forEach((opt, index) => {
+                        const btnOpt = document.createElement('button');
+                        btnOpt.className = "w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-purple-50 hover:border-ai transition flex items-center group";
+                        btnOpt.onclick = () => checkAiAnswer(index, btnOpt);
+                        btnOpt.innerHTML = `
+                            <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold flex items-center justify-center mr-3 group-hover:bg-ai group-hover:text-white transition">${String.fromCharCode(65+index)}</span>
+                            <span>${opt}</span>
+                        `;
+                        optionsContainer.appendChild(btnOpt);
+                    });
+
+                } catch (e) {
+                    questionText.innerText = "Sóng lớn quá làm mất câu hỏi rồi. Em thử lại nhé!";
+                }
+            } else {
+                questionText.innerText = "Lỗi kết nối với Thầy Rùa. Em kiểm tra lại mạng nhé!";
+            }
+        }
+
+        function checkAiAnswer(selectedIndex, btnElement) {
+            const feedback = document.getElementById('ai-quiz-feedback');
+            feedback.classList.remove('hidden');
+            
+            // Disable all buttons
+            const allBtns = document.getElementById('ai-options-container').querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIndex === currentAiQuizAnswer) {
+                btnElement.classList.add('bg-green-100', 'border-green-500');
+                feedback.innerHTML = `<span class="text-green-600 text-lg">🎉 Hoan hô! Em trả lời đúng rồi!</span>`;
+            } else {
+                btnElement.classList.add('bg-red-50', 'border-red-400');
+                
+                // Highlight correct answer
+                const correctBtn = allBtns[currentAiQuizAnswer];
+                correctBtn.classList.add('bg-green-100', 'border-green-500');
+                
+                feedback.innerHTML = `<span class="text-red-500">Tiếc quá! Đáp án đúng là ${String.fromCharCode(65+currentAiQuizAnswer)} nhé.</span>`;
+            }
+        }
+
+        // --- CÁC HÀM CŨ CỦA BÀI TẬP ---
+        function normalizeText(text) {
+            return text.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function chamDiem() {
+            let totalScore = 0;
+            let correctCount = 0;
+            
+            // CÂU 1
+            const q1Ele = document.querySelector('input[name="q1"]:checked');
+            const cardQ1 = document.getElementById('card-q1');
+            const resQ1 = document.getElementById('res-q1');
+            resetStyle(cardQ1, resQ1);
+            if (q1Ele && q1Ele.value === ANSWERS.q1) {
+                totalScore += 2; correctCount++; setStyleCorrect(cardQ1, resQ1);
+            } else {
+                setStyleWrong(cardQ1, resQ1, "Đáp án đúng: B. Do gió thổi");
+            }
+
+            // CÂU 2
+            const q2Ele = document.querySelector('input[name="q2"]:checked');
+            const cardQ2 = document.getElementById('card-q2');
+            const resQ2 = document.getElementById('res-q2');
+            resetStyle(cardQ2, resQ2);
+            if (q2Ele && q2Ele.value === ANSWERS.q2) {
+                totalScore += 2; correctCount++; setStyleCorrect(cardQ2, resQ2);
+            } else {
+                setStyleWrong(cardQ2, resQ2, "Đáp án đúng: Đúng (Có dòng biển nóng và lạnh)");
+            }
+
+            // CÂU 3
+            const q3_1Val = document.getElementById('q3_1').value;
+            const q3_2Val = document.getElementById('q3_2').value;
+            const cardQ3 = document.getElementById('card-q3');
+            const resQ3 = document.getElementById('res-q3');
+            resetStyle(cardQ3, resQ3);
+            let scoreQ3 = 0;
+            if (q3_1Val === ANSWERS.q3.part1) scoreQ3 += 1;
+            if (q3_2Val === ANSWERS.q3.part2) scoreQ3 += 1;
+            totalScore += scoreQ3;
+            if (scoreQ3 === 2) { correctCount++; setStyleCorrect(cardQ3, resQ3); }
+            else if (scoreQ3 > 0) {
+                 cardQ3.classList.add('border-yellow-400', 'bg-yellow-50');
+                 cardQ3.style.borderColor = '#FBC02D';
+                 resQ3.style.display = 'block'; resQ3.style.color = '#F57F17';
+                 resQ3.innerHTML = `Em đúng 1 ý. <br>Đáp án: 1-B, 2-A`;
+            } else { setStyleWrong(cardQ3, resQ3, "Đáp án đúng: 1 nối với B, 2 nối với A"); }
+
+            // CÂU 4
+            const q4_1Val = normalizeText(document.getElementById('q4_1').value);
+            const q4_2Val = normalizeText(document.getElementById('q4_2').value);
+            const cardQ4 = document.getElementById('card-q4');
+            const resQ4 = document.getElementById('res-q4');
+            resetStyle(cardQ4, resQ4);
+            let scoreQ4 = 0;
+            if (ANSWERS.q4.part1.includes(q4_1Val)) scoreQ4 += 1;
+            if (ANSWERS.q4.part2.includes(q4_2Val)) scoreQ4 += 1;
+            totalScore += scoreQ4;
+            if (scoreQ4 === 2) { correctCount++; setStyleCorrect(cardQ4, resQ4); }
+            else if (scoreQ4 > 0) {
+                 cardQ4.style.borderColor = '#FBC02D';
+                 resQ4.style.display = 'block'; resQ4.style.color = '#F57F17';
+                 resQ4.innerHTML = `Em đúng 1 từ. <br>Đáp án: "dâng lên" và "hạ xuống"`;
+            } else { setStyleWrong(cardQ4, resQ4, "Đáp án đúng: dâng lên - hạ xuống"); }
+
+            // CÂU 5
+            const q5Ele = document.querySelector('input[name="q5"]:checked');
+            const cardQ5 = document.getElementById('card-q5');
+            const resQ5 = document.getElementById('res-q5');
+            resetStyle(cardQ5, resQ5);
+            if (q5Ele && q5Ele.value === ANSWERS.q5) {
+                totalScore += 2; correctCount++; setStyleCorrect(cardQ5, resQ5);
+            } else {
+                setStyleWrong(cardQ5, resQ5, "Đáp án đúng: C. Chạy lên vùng đất cao");
+            }
+
+            showFinalResult(totalScore, correctCount);
+        }
+
+        function resetStyle(card, resBox) {
+            card.classList.remove('correct-border', 'wrong-border');
+            card.style.borderColor = 'transparent';
+            card.classList.remove('bg-yellow-50');
+            resBox.style.display = 'none';
+            resBox.innerHTML = '';
+        }
+        function setStyleCorrect(card, resBox) {
+            card.classList.add('correct-border');
+            resBox.style.display = 'block'; resBox.style.color = '#2E7D32';
+            resBox.innerHTML = '🎉 Chính xác! Giỏi lắm!';
+        }
+        function setStyleWrong(card, resBox, correctText) {
+            card.classList.add('wrong-border');
+            resBox.style.display = 'block'; resBox.style.color = '#C62828';
+            resBox.innerHTML = `❌ Chưa đúng rồi. <br>👉 ${correctText}`;
+        }
+        function showFinalResult(score, correctCount) {
+            const board = document.getElementById('result-board');
+            const scoreDisplay = document.getElementById('total-score');
+            const countDisplay = document.getElementById('correct-count');
+            const msgDisplay = document.getElementById('feedback-msg');
+            board.classList.remove('hidden');
+            scoreDisplay.innerText = `${score} / 10`;
+            countDisplay.innerText = correctCount;
+            if (score >= 9) { msgDisplay.innerText = "🌟 Xuất sắc! Em là nhà địa lý tài ba!"; msgDisplay.className = "text-xl font-bold text-pink-600"; }
+            else if (score >= 7) { msgDisplay.innerText = "👍 Tốt lắm! Cố gắng thêm chút nữa nhé!"; msgDisplay.className = "text-xl font-bold text-blue-600"; }
+            else if (score >= 5) { msgDisplay.innerText = "✏️ Cần luyện thêm! Em hãy đọc kỹ lại bài nhé."; msgDisplay.className = "text-xl font-bold text-yellow-600"; }
+            else { msgDisplay.innerText = "📘 Xem lại bài nhé! Đừng nản lòng, thử lại nào!"; msgDisplay.className = "text-xl font-bold text-gray-600"; }
+            board.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function lamLai() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('q3_1').value = ""; document.getElementById('q3_2').value = "";
+            document.getElementById('q4_1').value = ""; document.getElementById('q4_2').value = "";
+            const cards = document.querySelectorAll('.question-card');
+            const resTexts = document.querySelectorAll('.result-text');
+            cards.forEach(card => {
+                card.classList.remove('correct-border', 'wrong-border', 'bg-yellow-50', 'border-yellow-400');
+                card.style.borderColor = 'transparent';
+            });
+            resTexts.forEach(res => { res.style.display = 'none'; res.innerHTML = ''; });
+            document.getElementById('result-board').classList.add('hidden');
+            
+            // Reset AI Section
+            document.getElementById('ai-story-input').value = "";
+            document.getElementById('ai-story-result').classList.add('hidden');
+            document.getElementById('ai-quiz-area').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
